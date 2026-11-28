@@ -1,0 +1,6 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.pt binary
+*.joblib binary
+*.ipynb text eol=lf

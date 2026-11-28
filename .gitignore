@@ -1,0 +1,32 @@
+# Challenge data: not redistributable (challenge terms) -> download from Zindi
+South_African_Real_Acoustics/
+Test.csv
+sample_submission.csv
+SampleSubmission.csv
+
+# External data (download from the original sources, see final_submission/README.md)
+vtuad/
+hms/
+*.wav
+*.zip
+*.zip.part*
+
+# Intermediate arrays, exploratory model binaries and submission files at the root
+*.npz
+*.npy
+/*.joblib
+/*.pt
+/submission_*.csv
+/writeup_vessel_noise.pdf
+maritime_starter_notebook.ipynb
+
+# Generated / local files in the package
+final_submission/work/
+final_submission/models_retrained/
+final_submission/*.log
+final_submission/*.err
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.claude/

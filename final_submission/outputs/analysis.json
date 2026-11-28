@@ -1,0 +1,589 @@
+{
+  "cv_summary": [
+    {
+      "model": "CNN (fold 0 only)",
+      "score_mean": 0.9189,
+      "score_std": NaN,
+      "macro_rmse_mean": 0.0789,
+      "folds": 1
+    },
+    {
+      "model": "GBM + CNN average (fold 0 only)",
+      "score_mean": 0.8977,
+      "score_std": NaN,
+      "macro_rmse_mean": 0.1018,
+      "folds": 1
+    },
+    {
+      "model": "ablation: without spec",
+      "score_mean": 0.879,
+      "score_std": 0.0182,
+      "macro_rmse_mean": 0.1138,
+      "folds": 5
+    },
+    {
+      "model": "GBM, all 100 features",
+      "score_mean": 0.8776,
+      "score_std": 0.0193,
+      "macro_rmse_mean": 0.1159,
+      "folds": 5
+    },
+    {
+      "model": "ablation: without band_dyn",
+      "score_mean": 0.8718,
+      "score_std": 0.0217,
+      "macro_rmse_mean": 0.1214,
+      "folds": 5
+    },
+    {
+      "model": "ablation: without share_floor + excess_spec",
+      "score_mean": 0.8686,
+      "score_std": 0.0206,
+      "macro_rmse_mean": 0.1255,
+      "folds": 5
+    },
+    {
+      "model": "ablation: without time_freq_change",
+      "score_mean": 0.8678,
+      "score_std": 0.0173,
+      "macro_rmse_mean": 0.1265,
+      "folds": 5
+    },
+    {
+      "model": "ablation: temporal only (minute_rank, dyn_db)",
+      "score_mean": 0.8123,
+      "score_std": 0.0161,
+      "macro_rmse_mean": 0.173,
+      "folds": 5
+    },
+    {
+      "model": "ablation: spectral shape only (spec)",
+      "score_mean": 0.7844,
+      "score_std": 0.017,
+      "macro_rmse_mean": 0.2079,
+      "folds": 5
+    },
+    {
+      "model": "constant: train mean",
+      "score_mean": 0.7246,
+      "score_std": 0.0022,
+      "macro_rmse_mean": 0.2185,
+      "folds": 5
+    },
+    {
+      "model": "baseline: received energy (GBM on total dB)",
+      "score_mean": 0.7238,
+      "score_std": 0.0048,
+      "macro_rmse_mean": 0.2242,
+      "folds": 5
+    },
+    {
+      "model": "constant: zero",
+      "score_mean": 0.6447,
+      "score_std": 0.0053,
+      "macro_rmse_mean": 0.1783,
+      "folds": 5
+    },
+    {
+      "model": "baseline: excess over band floor (no learning)",
+      "score_mean": 0.6045,
+      "score_std": 0.0557,
+      "macro_rmse_mean": 0.3938,
+      "folds": 5
+    }
+  ],
+  "cv_folds": {
+    "0": [
+      "201383949_Richards_Bay_201383949.1.24000",
+      "ST300_201650217_ST201650217.1.96000",
+      "ST500_5350_ST500_5350.1.48000"
+    ],
+    "1": [
+      "7005_Richards_Bay_7005.1.24000",
+      "URN.StCroix.2022_6509.1.24000"
+    ],
+    "2": [
+      "ST300_5344_ST5344.1.96000",
+      "URN_8321_8321.1.12000"
+    ],
+    "3": [
+      "5708_Richards_Bay_5708.1.24000",
+      "SM2M_Cape_StFrancis_SM2M.1.48000"
+    ],
+    "4": [
+      "8230_ST600_8230.1.48000",
+      "URN.BirdIsland.2022_6509.1.24000"
+    ]
+  },
+  "cv_sizes": {
+    "train_mixtures_per_fold": 12000,
+    "val_mixtures_per_fold": 4000
+  },
+  "real_windows": 87517,
+  "index_quantiles": {
+    "gbm": {
+      "p50": 0.0317,
+      "p90": 0.1194,
+      "p99": 0.3462
+    },
+    "cnn": {
+      "p50": 0.013,
+      "p90": 0.044,
+      "p99": 0.1532
+    },
+    "index": {
+      "p50": 0.0317,
+      "p90": 0.1194,
+      "p99": 0.3462
+    },
+    "floor_excess": {
+      "p50": 0.4127,
+      "p90": 0.7994,
+      "p99": 0.9847
+    },
+    "final_on_test": {
+      "p50": 0.1039,
+      "p90": 0.3158,
+      "p99": 0.5313
+    }
+  },
+  "cells": {
+    "n_cells_kept": 103,
+    "min_windows_per_cell": 30,
+    "median_ci_width": 0.017677247375827126,
+    "rho_index_vs_level": -0.04017484514343452,
+    "rho_index_vs_floor_baseline": 0.02287703729736854,
+    "rho_gbm_vs_cnn": 0.5682137679567719
+  },
+  "site_summary": [
+    {
+      "site_name": "Richards Bay",
+      "mean": 0.0513,
+      "lo": 0.0491,
+      "hi": 0.0536,
+      "n_win": 52050,
+      "n_days": 739,
+      "p90": 0.1184,
+      "frac_gt_0p2": 0.0297
+    },
+    {
+      "site_name": "Sea Point",
+      "mean": 0.0723,
+      "lo": 0.0641,
+      "hi": 0.0796,
+      "n_win": 244,
+      "n_days": 3,
+      "p90": 0.1904,
+      "frac_gt_0p2": 0.0779
+    },
+    {
+      "site_name": "Saldanha Bay",
+      "mean": 0.0829,
+      "lo": 0.0675,
+      "hi": 0.0996,
+      "n_win": 8868,
+      "n_days": 103,
+      "p90": 0.2252,
+      "frac_gt_0p2": 0.1157
+    },
+    {
+      "site_name": "Durban",
+      "mean": 0.0402,
+      "lo": 0.0344,
+      "hi": 0.0457,
+      "n_win": 2976,
+      "n_days": 31,
+      "p90": 0.0962,
+      "frac_gt_0p2": 0.0218
+    },
+    {
+      "site_name": "Bird Island",
+      "mean": 0.0372,
+      "lo": 0.0318,
+      "hi": 0.0433,
+      "n_win": 3132,
+      "n_days": 66,
+      "p90": 0.0907,
+      "frac_gt_0p2": 0.0195
+    },
+    {
+      "site_name": "St Croix",
+      "mean": 0.0385,
+      "lo": 0.0364,
+      "hi": 0.0407,
+      "n_win": 16579,
+      "n_days": 291,
+      "p90": 0.0887,
+      "frac_gt_0p2": 0.0147
+    },
+    {
+      "site_name": "St Francis",
+      "mean": 0.0499,
+      "lo": 0.0427,
+      "hi": 0.0577,
+      "n_win": 3371,
+      "n_days": 142,
+      "p90": 0.1401,
+      "frac_gt_0p2": 0.0386
+    },
+    {
+      "site_name": "Fish Hoek",
+      "mean": 0.0302,
+      "lo": 0.0206,
+      "hi": 0.0397,
+      "n_win": 297,
+      "n_days": 4,
+      "p90": 0.0644,
+      "frac_gt_0p2": 0.0034
+    }
+  ],
+  "top_index_profile": {
+    "top 1% index": {
+      "n": 876,
+      "median_dyn_db": 4.600006719482828,
+      "median_level_rel_db": 4.546255090806476,
+      "frac_dropout_gt6db": 0.4132420091324201,
+      "frac_within_7d_of_deployment_edge": 0.204337899543379,
+      "median_floor_excess": 0.5822288281556383
+    },
+    "other 99%": {
+      "n": 86641,
+      "median_dyn_db": 3.5374286271092785,
+      "median_level_rel_db": -0.02108081369226511,
+      "frac_dropout_gt6db": 0.10462713957595134,
+      "frac_within_7d_of_deployment_edge": 0.10139541325700303,
+      "median_floor_excess": 0.41084350737070074
+    }
+  },
+  "correspondence_all_windows": {
+    "rho_index_level": -0.060631699037242776,
+    "rho_index_dyn": -0.02052914033749359,
+    "rho_index_floor": 0.0022064309570794817,
+    "rho_gbm_cnn": 0.4359061592878938
+  },
+  "counterfactual_dropouts": [
+    {
+      "minutes_lowered": 1,
+      "depth_db": 0,
+      "gbm": 0.0763,
+      "cnn": 0.019200000911951065,
+      "final": 0.0763,
+      "average": 0.0478
+    },
+    {
+      "minutes_lowered": 1,
+      "depth_db": 10,
+      "gbm": 0.1225,
+      "cnn": 0.013399999588727951,
+      "final": 0.1225,
+      "average": 0.068
+    },
+    {
+      "minutes_lowered": 1,
+      "depth_db": 20,
+      "gbm": 0.1312,
+      "cnn": 0.00989999994635582,
+      "final": 0.1312,
+      "average": 0.0705
+    },
+    {
+      "minutes_lowered": 3,
+      "depth_db": 0,
+      "gbm": 0.0763,
+      "cnn": 0.019200000911951065,
+      "final": 0.0763,
+      "average": 0.0478
+    },
+    {
+      "minutes_lowered": 3,
+      "depth_db": 10,
+      "gbm": 0.2561,
+      "cnn": 0.014299999922513962,
+      "final": 0.2561,
+      "average": 0.1352
+    },
+    {
+      "minutes_lowered": 3,
+      "depth_db": 20,
+      "gbm": 0.267,
+      "cnn": 0.008799999952316284,
+      "final": 0.267,
+      "average": 0.1379
+    }
+  ],
+  "dose_response": [
+    {
+      "true_share": 0.0,
+      "model": "GBM",
+      "mean_pred": 0.0765,
+      "p10": 0.0,
+      "p90": 0.2078
+    },
+    {
+      "true_share": 0.0,
+      "model": "CNN",
+      "mean_pred": 0.0196,
+      "p10": 0.0026,
+      "p90": 0.0393
+    },
+    {
+      "true_share": 0.0,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.048,
+      "p10": 0.0025,
+      "p90": 0.1223
+    },
+    {
+      "true_share": 0.0,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.5207,
+      "p10": 0.1777,
+      "p90": 0.9299
+    },
+    {
+      "true_share": 0.02,
+      "model": "GBM",
+      "mean_pred": 0.084,
+      "p10": 0.0,
+      "p90": 0.2097
+    },
+    {
+      "true_share": 0.02,
+      "model": "CNN",
+      "mean_pred": 0.0297,
+      "p10": 0.0073,
+      "p90": 0.0605
+    },
+    {
+      "true_share": 0.02,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.0569,
+      "p10": 0.0073,
+      "p90": 0.1324
+    },
+    {
+      "true_share": 0.02,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.5133,
+      "p10": 0.1792,
+      "p90": 0.9125
+    },
+    {
+      "true_share": 0.05,
+      "model": "GBM",
+      "mean_pred": 0.0941,
+      "p10": 0.0005,
+      "p90": 0.2159
+    },
+    {
+      "true_share": 0.05,
+      "model": "CNN",
+      "mean_pred": 0.049,
+      "p10": 0.0137,
+      "p90": 0.0953
+    },
+    {
+      "true_share": 0.05,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.0715,
+      "p10": 0.0162,
+      "p90": 0.1455
+    },
+    {
+      "true_share": 0.05,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.5051,
+      "p10": 0.1809,
+      "p90": 0.888
+    },
+    {
+      "true_share": 0.1,
+      "model": "GBM",
+      "mean_pred": 0.1196,
+      "p10": 0.0165,
+      "p90": 0.2531
+    },
+    {
+      "true_share": 0.1,
+      "model": "CNN",
+      "mean_pred": 0.0906,
+      "p10": 0.0281,
+      "p90": 0.1641
+    },
+    {
+      "true_share": 0.1,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.1051,
+      "p10": 0.034,
+      "p90": 0.1935
+    },
+    {
+      "true_share": 0.1,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.4988,
+      "p10": 0.1916,
+      "p90": 0.8672
+    },
+    {
+      "true_share": 0.2,
+      "model": "GBM",
+      "mean_pred": 0.1786,
+      "p10": 0.0493,
+      "p90": 0.3412
+    },
+    {
+      "true_share": 0.2,
+      "model": "CNN",
+      "mean_pred": 0.1937,
+      "p10": 0.0984,
+      "p90": 0.2755
+    },
+    {
+      "true_share": 0.2,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.1861,
+      "p10": 0.1054,
+      "p90": 0.2813
+    },
+    {
+      "true_share": 0.2,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.4965,
+      "p10": 0.2273,
+      "p90": 0.8251
+    },
+    {
+      "true_share": 0.4,
+      "model": "GBM",
+      "mean_pred": 0.3431,
+      "p10": 0.1501,
+      "p90": 0.525
+    },
+    {
+      "true_share": 0.4,
+      "model": "CNN",
+      "mean_pred": 0.3966,
+      "p10": 0.3171,
+      "p90": 0.4791
+    },
+    {
+      "true_share": 0.4,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.3698,
+      "p10": 0.2638,
+      "p90": 0.4767
+    },
+    {
+      "true_share": 0.4,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.5175,
+      "p10": 0.2892,
+      "p90": 0.7803
+    },
+    {
+      "true_share": 0.6,
+      "model": "GBM",
+      "mean_pred": 0.5259,
+      "p10": 0.3103,
+      "p90": 0.6925
+    },
+    {
+      "true_share": 0.6,
+      "model": "CNN",
+      "mean_pred": 0.5966,
+      "p10": 0.5142,
+      "p90": 0.6749
+    },
+    {
+      "true_share": 0.6,
+      "model": "GBM+CNN average",
+      "mean_pred": 0.5613,
+      "p10": 0.4428,
+      "p90": 0.6635
+    },
+    {
+      "true_share": 0.6,
+      "model": "baseline: floor excess",
+      "mean_pred": 0.558,
+      "p10": 0.3183,
+      "p90": 0.7992
+    }
+  ],
+  "low_level_windows": {
+    "global_p10_total_db": 89.50852236772808,
+    "mean_index_low10": 0.054810557144606455,
+    "mean_index_rest": 0.050748386416392045,
+    "mean_index_last7d_all_recorders": 0.07818681949327541
+  },
+  "input_shift_bg_vs_test": {
+    "dyn_db_median": [
+      3.5390653288629963,
+      7.933630047380532
+    ],
+    "floor_excess_median": [
+      0.41002485360285545,
+      0.7069826549000608
+    ],
+    "rectangular_block_fraction": [
+      0.008,
+      0.23866666666666667
+    ]
+  },
+  "heldout_site_val": {
+    "n": 4000,
+    "score_gbm": 0.8667946969956539,
+    "score_cnn_note": "CNN v4 saw these stations in training",
+    "score_cnn": 0.9475652460360424
+  },
+  "permutation_importance": [
+    {
+      "family": "share_floor",
+      "n_features": 3,
+      "rmse_increase": 0.071,
+      "sd": 0.0011
+    },
+    {
+      "family": "excess_spec",
+      "n_features": 25,
+      "rmse_increase": 0.0657,
+      "sd": 0.0004
+    },
+    {
+      "family": "time_freq_change",
+      "n_features": 5,
+      "rmse_increase": 0.0551,
+      "sd": 0.0018
+    },
+    {
+      "family": "minute_rank",
+      "n_features": 15,
+      "rmse_increase": 0.0434,
+      "sd": 0.0015
+    },
+    {
+      "family": "band_dyn",
+      "n_features": 25,
+      "rmse_increase": 0.0349,
+      "sd": 0.0009
+    },
+    {
+      "family": "spec",
+      "n_features": 25,
+      "rmse_increase": 0.0116,
+      "sd": 0.0003
+    },
+    {
+      "family": "n_obs",
+      "n_features": 1,
+      "rmse_increase": 0.0,
+      "sd": 0.0
+    },
+    {
+      "family": "dyn_db",
+      "n_features": 1,
+      "rmse_increase": -0.0001,
+      "sd": 0.0
+    }
+  ],
+  "runtime_seconds": 280
+}

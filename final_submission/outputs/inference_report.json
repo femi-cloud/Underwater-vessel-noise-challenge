@@ -1,0 +1,13 @@
+{
+  "n_test": 1500,
+  "inference_seconds": 28.1,
+  "peak_memory_mb": 706,
+  "model_dir_mb": 5.51,
+  "max_abs_diff_vs_scored_files": {
+    "gbm_v3": 9.8879238130678e-17,
+    "cnn_v4": 4.998054498051019e-09,
+    "blend": 9.8879238130678e-17
+  },
+  "final_share_mean": 0.14133622811108493,
+  "final_share_std": 0.12204528551063484
+}
